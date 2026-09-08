@@ -25,8 +25,8 @@
 - ### Installation
 
 ```
-git clone https://github.com/SesamePaste233/ToponymExtractor.git ToponymExtractor
-cd ToponymExtractor
+git clone https://github.com/SesamePaste233/Self-Sequencer.git Self-Sequencer
+cd Self-Sequencer
 conda create -n toponymics python=3.8 -y
 conda activate toponymics
 pip install torch==1.9.0+cu111 torchvision==0.10.0+cu111 -f https://download.pytorch.org/whl/torch_stable.html
@@ -48,7 +48,7 @@ All in one .7z package. Put the files extracted inside ***./Models*** .
  <summary>Simple Usage</summary>
  
  ```python
- from pipeline import ToponymExtractor
+ from pipeline import Extractor
  
  cfg = {
      'img_path': 'path/to/map_file',
@@ -60,7 +60,7 @@ All in one .7z package. Put the files extracted inside ***./Models*** .
      'grouper_model_path': 'Models/grouper_model_v1_epoch2.pth',
  }
  
- extractor = ToponymExtractor(cfg)
+ extractor = Extractor(cfg)
  
  toponyms = extractor.run()
  ```
