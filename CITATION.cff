@@ -47,7 +47,7 @@ abstract: |-
 
   The full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1. Installation and full map inference have not been retested for this release.
 
-  Developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, the software accompanies Recognizing and sequencing multi-word texts in maps using an attentive pointer (doi:10.1007/s10032-026-00628-z). The Paris and Jerusalem Maps Text Dataset and the London 1890s Ordnance Survey Text Layer are deposited separately. This research was funded by the Digital Humanities Institute at EPFL.
+  Developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, the software accompanies Recognizing and sequencing multi-word texts in maps using an attentive pointer (doi:10.1007/s10032-026-00628-z). The Paris and Jerusalem Maps Text Dataset (https://doi.org/10.5281/zenodo.14982663) and the London 1890s Ordnance Survey Text Layer are deposited separately. This research was funded by the Digital Humanities Institute at EPFL.
 
   Original Self-Sequencer code uses the MIT licence. The bundled DeepSolo/AdelaiDet detector is restricted to non-commercial use; some components have Apache-2.0 or MIT licences. THIRD_PARTY_NOTICES.md explains which terms apply to which files, with full licence texts in licenses/. Downloaded model weights keep their owners' terms.
 
