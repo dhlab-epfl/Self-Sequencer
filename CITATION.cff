@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: If you use this software, please cite this software record and the associated article.
+message: Please cite this software and the article that describes the method.
 type: software
 title: 'Self-Sequencer: recognizing and sequencing place names in historical maps'
 version: 1.0.0
@@ -37,13 +37,19 @@ contact:
 repository-code: https://github.com/dhlab-epfl/Self-Sequencer
 url: https://github.com/dhlab-epfl/Self-Sequencer
 abstract: |-
-  Self-Sequencer extracts place names from historical map images and assembles their words in reading order. The inference pipeline uses DeepSolo to detect and recognize words, merges duplicate detections across overlapping image patches, and applies an attentive pointer network to group and sequence neighbouring words. Font style embeddings are optional and disabled by default. Outputs include transcribed place names, image-pixel geometry, word-level detector scores and a directed grouping graph.
+  Self-Sequencer reads place names in historical map images and puts their words in reading order. DeepSolo detects and transcribes individual words. The pipeline merges detections of the same word from overlapping image patches before an attentive pointer network groups and orders the words. Optional font style embeddings are disabled by default.
 
-  The source archive contains the Python inference code, C++/CUDA detector extension sources, the active Self-Sequencer grouper checkpoint, an exploratory notebook, installation and usage instructions, and a model manifest with SHA-256 checksums. The large pretrained DeepSolo detector weights and YAML configuration are distributed separately through the link documented in the README. Training scripts, training data and article evaluation outputs are not included. The original full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1; full map inference has not been revalidated during archive preparation.
+  Results contain each place name's text and image coordinates, along with the detector scores for its words. The pipeline also saves the directed grouping graph.
 
-  The software was developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, and accompanies the article Recognizing and sequencing multi-word texts in maps using an attentive pointer (doi:10.1007/s10032-026-00628-z). The Paris and Jerusalem Maps Text Dataset and the London 1890s Ordnance Survey Text Layer are related, separately deposited datasets. Contact: Rémi Petitpierre, remi.petitpierre@epfl.ch, ORCID 0000-0001-9138-6727. Research support: Digital Humanities Institute, EPFL.
+  The archive includes the Python inference code and C++/CUDA detector sources, the active grouper checkpoint, and a notebook showing the pipeline's individual steps. The README explains installation and use; a model manifest gives the checkpoint's size and SHA-256 checksum. Download the large DeepSolo weights and YAML configuration separately using the link in the README. Training scripts, training data and the article's evaluation outputs are not included.
 
-  Licensing is mixed: original Self-Sequencer code is MIT-licensed; the bundled DeepSolo/AdelaiDet component is restricted to non-commercial use; identified subcomponents retain Apache-2.0 or MIT terms. THIRD_PARTY_NOTICES.md specifies the scope, and licenses/ contains the full notices. External model weights are not relicensed by this deposit.
+  The full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1. Installation and full map inference have not been retested for this release.
+
+  Developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, the software accompanies Recognizing and sequencing multi-word texts in maps using an attentive pointer (doi:10.1007/s10032-026-00628-z). The Paris and Jerusalem Maps Text Dataset and the London 1890s Ordnance Survey Text Layer are deposited separately. The Digital Humanities Institute at EPFL supported the work.
+
+  Original Self-Sequencer code uses the MIT licence. The bundled DeepSolo/AdelaiDet detector is restricted to non-commercial use; some components have Apache-2.0 or MIT licences. THIRD_PARTY_NOTICES.md explains which terms apply to which files, with full licence texts in licenses/. Downloaded model weights keep their owners' terms.
+
+  Contact: Rémi Petitpierre, remi.petitpierre@epfl.ch; ORCID 0000-0001-9138-6727.
 keywords:
 - historical maps
 - toponym extraction

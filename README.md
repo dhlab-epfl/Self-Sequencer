@@ -1,6 +1,6 @@
 # Self-Sequencer: recognizing and sequencing place names in historical maps
 
-Self-Sequencer extracts place names from map images and assembles their words in reading order. It combines DeepSolo word detection and recognition, duplicate detection across overlapping image patches, and an attentive pointer network that groups and sequences neighbouring words. Font style embeddings are optional and disabled by default.
+Self-Sequencer reads place names in historical map images and puts their words in reading order. DeepSolo detects and transcribes individual words. The pipeline merges detections of the same word from overlapping image patches, then an attentive pointer network groups and orders the words. Optional font style embeddings are disabled by default.
 
 The software was developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland. It accompanies **Mengjie Zou, Tianhao Dai, Rémi Petitpierre, Beatrice Vaienti, Frédéric Kaplan and Isabella di Lenardo, “Recognizing and sequencing multi-word texts in maps using an attentive pointer,” International Journal on Document Analysis and Recognition**, [doi:10.1007/s10032-026-00628-z](https://doi.org/10.1007/s10032-026-00628-z). The [manuscript is available on Infoscience](https://infoscience.epfl.ch/entities/publication/66df77d4-357e-4831-9528-712cd4c35d84).
 
@@ -8,7 +8,7 @@ The software was developed at the Digital Humanities Laboratory, EPFL, Lausanne,
 
 ## Archive contents
 
-This release preserves the inference source code, the active Self-Sequencer checkpoint, the demonstration notebook and the documentation needed to use them. The large DeepSolo detector weights and its YAML configuration are supplied separately; the archive alone cannot run the full pipeline. Training scripts, training data and the article's evaluation outputs are not included.
+The archive includes the inference code and active grouper checkpoint. Download the DeepSolo detector weights and YAML configuration separately, as explained under [Model files](#model-files). Training scripts, training data and the article's evaluation outputs are not included.
 
 | Path | Contents |
 | --- | --- |
@@ -24,11 +24,11 @@ This release preserves the inference source code, the active Self-Sequencer chec
 | `CITATION.cff`, `.zenodo.json` | Software citation and Zenodo deposit metadata |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/` | Original MIT licence and the separate terms for bundled components |
 
-The source archive excludes a previously compiled Windows extension and the superseded `grouper_model_epoch3.pth` checkpoint. Both remain in Git history. The extension must be built for the target environment.
+Build the detector extension for your own machine. The archive omits the old Windows binary and the superseded `grouper_model_epoch3.pth` checkpoint; both remain in Git history.
 
 ## Installation
 
-The original full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and an NVIDIA GPU with CUDA 11.1. A compatible CUDA toolkit and C++ compiler are needed to build the detector extension. The bundled deformable attention operator has no CPU implementation; the full pipeline has not been validated on Apple MPS. Release preparation does not change these runtime requirements.
+Run the full pipeline with Python 3.8, PyTorch 1.9.0, Detectron2 and an NVIDIA GPU with CUDA 11.1. Building the detector extension also requires a compatible CUDA toolkit and C++ compiler. Its deformable attention operator has no CPU implementation, and the full pipeline has not been tested on Apple MPS.
 
 Run the following in a separate environment from the repository root:
 
@@ -45,7 +45,9 @@ python setup.py build develop
 cd ..
 ```
 
-These are the historical dependency pins. They are retained for reproducibility; installation and full map inference have not been revalidated during archive preparation. The bundled grouper checkpoints serialize Python model objects and require the matching model class definitions. PyTorch 2.6 and later also changed the default checkpoint loader, so installing a newer PyTorch version without adapting the loader is unsupported. Only load model files from a trusted source.
+These instructions use the original dependency versions. Installation and full map inference have not been retested for this release.
+
+The grouper checkpoints contain serialized Python model objects, so their class definitions must be available when loading them. PyTorch 2.6 changed the default loader; using a newer version requires adapting the loading code. Only load model files from a trusted source.
 
 ## Model files
 
@@ -59,7 +61,9 @@ Models/
 └── DeepFontEncoder_full.pth  # needed only for optional style embeddings
 ```
 
-The active grouper checkpoint is already included in `Grouper/grouper_model_v1_epoch2.pth`; the example below points to it directly. The default in `pipeline.py` instead expects a copy in `Models/`. The external detector package has not been included or checksum-verified in this source archive. Its continued availability and reuse terms are separate from the source deposit; see the [model manifest](docs/model_manifest.json).
+The example below loads the included checkpoint from `Grouper/grouper_model_v1_epoch2.pth`. To use the default path in `pipeline.py`, copy it into `Models/`.
+
+The external detector package is supplied through Google Drive. It has not been archived or checked against a checksum for this release. Its availability and licence terms depend on that separate distribution; the [model manifest](docs/model_manifest.json) records the files needed.
 
 ## Extract place names
 
@@ -98,7 +102,7 @@ with log_path.open("w", encoding="utf-8") as log:
 print(f"Saved {len(toponyms)} place names; run log: {log_path}")
 ```
 
-The log records the configuration, timings and progress output. The complete configuration is returned by `get_default_config()`. In particular, the current defaults are a detection threshold of **0.6**, a minimum patch resolution of **384 pixels**, and **no visualization images**. Set `save_visualization_images` to `True` to save annotated images. The article's experimental configuration may differ from these software defaults.
+`get_default_config()` returns all settings. By default, the detection threshold is **0.6** and the minimum patch resolution is **384 pixels**. Visualization images are disabled; set `save_visualization_images` to `True` to save annotated maps. Check the article's experimental configuration when reproducing its results, since it may differ from these defaults. The example saves the settings and progress output in a dated log, together with the reported timings.
 
 ## Outputs and interpretation
 
@@ -112,11 +116,11 @@ Results are written to `Results/<task_name>/` unless `output_dir` is changed.
 | `grouper_graph.json` | Observed word sequences used to determine reading order |
 | `toponym_detections.json` | Place-name records with `text`, `center` and an ordered `group` of word records |
 
-Coordinates are image pixels, with the origin at the upper left. They are not geographic coordinates. Detector `score` values are retained in the word records, including within each place name's `group`. They are model scores, not calibrated confidence intervals. The pipeline does not produce calibrated probabilities for the assembled place names; inspect results before using them as verified transcriptions.
+Coordinates are measured in image pixels from the upper-left corner. Each word record retains the detector's `score`, including within a place name's `group`. These scores have not been calibrated as probabilities, and the pipeline provides no calibrated confidence estimate for a complete place name. Check the transcriptions before using them.
 
 ## Evaluation and related data
 
-The project placed first in the [ICDAR 2025 MapText competition's text linking task](https://rrc.cvc.uab.es/?ch=32&com=evaluation&task=2). The original README reported the following illustrative timings on an NVIDIA GeForce RTX 3070 Laptop GPU (8 GB VRAM), with an AMD Ryzen 7 5800H and 16 GB RAM. Repeated-run variability was not reported; these are historical measurements.
+The project placed first in the [ICDAR 2025 MapText competition's text linking task](https://rrc.cvc.uab.es/?ch=32&com=evaluation&task=2). The timings below were reported in the original README for an NVIDIA GeForce RTX 3070 Laptop GPU (8 GB VRAM), with an AMD Ryzen 7 5800H and 16 GB RAM. The report gives no measurements of variation between runs.
 
 | Image resolution | Approximate place names | Word spotting (s) | Flattening (s) | Assignment (s) | Total (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -141,11 +145,11 @@ Related datasets are deposited separately:
 
 Affiliation at creation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland. Contact: [Rémi Petitpierre](mailto:remi.petitpierre@epfl.ch). Research support: Digital Humanities Institute, EPFL.
 
-Use [CITATION.cff](CITATION.cff) to cite the software and cite the article above when discussing the method. A software DOI will be assigned by Zenodo when the release is archived; the article DOI is a related identifier and must not be used as the software DOI.
+Use [CITATION.cff](CITATION.cff) to cite the software, and cite the article above when discussing the method. Zenodo will assign a software DOI when the release is archived. Keep the article DOI under related works.
 
 ## Licensing and acknowledgements
 
-Original Self-Sequencer code is distributed under the [MIT licence](LICENSE), copyright © 2024 SesamePaste233. The bundled detector has separate terms: **DeepSolo/AdelaiDet is limited to non-commercial use**, while identified subcomponents use Apache-2.0 or MIT licences. The complete archive therefore cannot be described as uniformly MIT-licensed. The scope and full notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `licenses/`. External model weights are not relicensed by this repository.
+Original Self-Sequencer code uses the [MIT licence](LICENSE), copyright © 2024 SesamePaste233. **The bundled DeepSolo/AdelaiDet detector is restricted to non-commercial use.** Some of its components have Apache-2.0 or MIT licences. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) explains which terms apply to which files, with the full texts in `licenses/`. Downloaded model weights keep the terms supplied by their owners.
 
 The pipeline uses [DeepSolo](https://github.com/ViTAE-Transformer/DeepSolo) for word spotting ([paper](https://arxiv.org/abs/2211.10772)) and optionally [DeepFont](https://arxiv.org/abs/1507.03196) for font style representation. It also includes code derived from Deformable DETR, Swin Transformer, ViTAE, timm and the Graphics Gems curve-fitting algorithm; see the third-party notices.
 
@@ -157,4 +161,4 @@ For metadata and archive checks, use a Git checkout with Python 3.8 or later and
 python scripts/validate_release.py
 ```
 
-The checks do not import the CUDA pipeline. They validate citation metadata, ORCID checksums, model checksums, notebook cleanup and archive exclusions. Logs include their configuration and are written to `logs/`. The [release guide](docs/zenodo_release.md) records the remaining Zenodo publication steps and the EPFL community criteria.
+This checks the citation files and ORCIDs, verifies the model hashes, and inspects the notebook and archive contents. It runs without importing the CUDA pipeline and saves its configuration and results under `logs/`. Follow the [release guide](docs/zenodo_release.md) to publish on Zenodo and submit to the EPFL community.

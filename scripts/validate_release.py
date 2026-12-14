@@ -1,4 +1,4 @@
-"""Validate citation metadata and source-archive preparation without CUDA imports."""
+"""Check release metadata and archive contents without importing the CUDA pipeline."""
 
 import ast
 from datetime import datetime, timezone
@@ -47,7 +47,7 @@ def require(condition, message):
 
 
 def load_schema(name):
-    """Load a checksum-pinned official schema, downloading it only when uncached."""
+    """Load a cached schema or download it, then check its SHA-256 hash."""
     spec = CONFIG["schemas"][name]
     path = ROOT / CONFIG["log_directory"] / "schema" / name
     if not path.exists():
@@ -60,7 +60,7 @@ def load_schema(name):
 
 
 def validate_schemas():
-    """Check CFF and legacy Zenodo structures, including documented newer fields."""
+    """Check the CFF and Zenodo formats, adding the documented newer Zenodo fields."""
     pairs = [("CITATION.cff", "cff-1.2.0.schema.json"),
              (".zenodo.json", "zenodo-legacy.schema.json")]
     for filename, schema_name in pairs:
@@ -90,7 +90,7 @@ def valid_orcid(value):
 
 
 def validate_metadata():
-    """Check author agreement, ORCIDs, version, EPFL fields and DOI separation."""
+    """Check matching authors and versions, ORCIDs, EPFL details and the article DOI."""
     zen = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     require(zen["title"] == cff["title"], "Titles differ")
@@ -156,7 +156,7 @@ def validate_documentation():
 
 
 def validate_archive():
-    """Inspect a Git archive of the staged tree for required and excluded files."""
+    """Check an archive of the staged files for required content and unwanted files."""
     # The index is read without staging or committing any files.
     tree = subprocess.check_output(["git", "write-tree"], cwd=ROOT, text=True).strip()
     payload = subprocess.check_output(["git", "archive", "--format=tar", tree], cwd=ROOT)
@@ -175,7 +175,7 @@ def validate_archive():
 
 
 def main():
-    """Run release checks and save a timestamped text log including configuration."""
+    """Run the checks and save the settings and results in a dated text log."""
     directory = ROOT / CONFIG["log_directory"]
     directory.mkdir(exist_ok=True)
     path = directory / ("release_validation_" + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%SZ") + ".txt")

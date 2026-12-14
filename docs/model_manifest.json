@@ -1,5 +1,5 @@
 {
-  "description": "Model files for the inference pipeline. The active grouper is included; detector files are external.",
+  "description": "The archive includes the grouper checkpoint. Download the detector configuration and weights separately.",
   "source_commit": "01696115a59d5e7c41b06c7174934eadf457e03f",
   "bundled_files": [
     {
@@ -39,6 +39,6 @@
         "required": false
       }
     ],
-    "rights": "Separate upstream terms; this source deposit grants no additional rights to the external files."
+    "rights": "Use the external files under the terms supplied by their owners."
   }
 }
