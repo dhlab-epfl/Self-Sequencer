@@ -1,6 +1,10 @@
 # Self-Sequencer: recognizing and sequencing place names in historical maps
 
-Self-Sequencer reads place names in historical map images and puts their words in reading order. DeepSolo detects and transcribes individual words. The pipeline merges detections of the same word from overlapping image patches, then an attentive pointer network groups and orders the words. Optional font style embeddings are disabled by default.
+Automated toponym extraction pipeline for historical maps. This is the code repository for the project "**Automated Toponym Extraction Pipeline for Historical Maps**" at the Digital Humanities Lab, EPFL.
+
+We use the DeepSolo model for word detection and recognition on overlapping cropped map regions and resolve redundant predictions in overlapping areas using directional cues.
+
+Sequencing multi-word texts involves both linking segments together and ordering them. The Self-Sequencer consists of a Transformer encoder-decoder and an Attentive Pointer network. To recover the word ordering within each set, we use a consensus ranking strategy. Optional font style embeddings are disabled by default.
 
 The software was developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland. It accompanies **Mengjie Zou, Tianhao Dai, Rémi Petitpierre, Beatrice Vaienti, Frédéric Kaplan and Isabella di Lenardo, “Recognizing and sequencing multi-word texts in maps using an attentive pointer,” International Journal on Document Analysis and Recognition**, [doi:10.1007/s10032-026-00628-z](https://doi.org/10.1007/s10032-026-00628-z). The [manuscript is available on Infoscience](https://infoscience.epfl.ch/entities/publication/66df77d4-357e-4831-9528-712cd4c35d84).
 
@@ -8,7 +12,7 @@ The software was developed at the Digital Humanities Laboratory, EPFL, Lausanne,
 
 ## Archive contents
 
-The archive includes the inference code and active grouper checkpoint. Download the DeepSolo detector weights and YAML configuration separately, as explained under [Model files](#model-files). Training scripts, training data and the article's evaluation outputs are not included.
+The code is released in open access. The archive includes the active grouper checkpoint. Download the DeepSolo detector weights and YAML configuration separately, as explained under [Model files](#model-files). Training scripts, training data and the article's evaluation outputs are not included.
 
 | Path | Contents |
 | --- | --- |
@@ -51,7 +55,11 @@ The grouper checkpoints contain serialized Python model objects, so their class 
 
 ## Model files
 
-Download and extract the [pretrained model package on Google Drive](https://drive.google.com/file/d/153le_wEwPnzm8G566AWmDaC5aSmjabQR/view?usp=sharing), listed by the original repository as approximately 1.23 GB. Arrange the files as follows:
+After setting up the environment, the pipeline requires trained weights for its neural networks. The weights are provided in an all-in-one `.7z` package. Put the extracted files inside `./Models` and configure the model paths when calling the pipeline.
+
+**Google Drive**: [All In One](https://drive.google.com/file/d/153le_wEwPnzm8G566AWmDaC5aSmjabQR/view?usp=sharing) (listed as approximately 1.23 GB).
+
+Arrange the files as follows:
 
 ```text
 Models/
@@ -120,7 +128,7 @@ Coordinates are measured in image pixels from the upper-left corner. Each word r
 
 ## Evaluation and related data
 
-The project placed first in the [ICDAR 2025 MapText competition's text linking task](https://rrc.cvc.uab.es/?ch=32&com=evaluation&task=2). The timings below were reported in the original README for an NVIDIA GeForce RTX 3070 Laptop GPU (8 GB VRAM), with an AMD Ryzen 7 5800H and 16 GB RAM. The report gives no measurements of variation between runs.
+The pipeline achieved 1st place in the text linking task at the [ICDAR 2025 MapText Competition](https://rrc.cvc.uab.es/?ch=32&com=evaluation&task=2). The timings below were reported in the original README for an NVIDIA GeForce RTX 3070 Laptop GPU (8 GB VRAM), with an AMD Ryzen 7 5800H and 16 GB RAM. The report gives no measurements of variation between runs.
 
 | Image resolution | Approximate place names | Word spotting (s) | Flattening (s) | Assignment (s) | Total (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -143,7 +151,9 @@ Related datasets are deposited separately:
 | Frédéric Kaplan | [0000-0002-6991-5730](https://orcid.org/0000-0002-6991-5730) |
 | Isabella di Lenardo | [0000-0002-1747-9164](https://orcid.org/0000-0002-1747-9164) |
 
-Affiliation at creation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland. Contact: [Rémi Petitpierre](mailto:remi.petitpierre@epfl.ch). Research support: Digital Humanities Institute, EPFL.
+Affiliation at creation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland. Contact: [Rémi Petitpierre](mailto:remi.petitpierre@epfl.ch).
+
+This research was funded by the Digital Humanities Institute at EPFL.
 
 Use [CITATION.cff](CITATION.cff) to cite the software, and cite the article above when discussing the method. Zenodo will assign a software DOI when the release is archived. Keep the article DOI under related works.
 
@@ -151,7 +161,12 @@ Use [CITATION.cff](CITATION.cff) to cite the software, and cite the article abov
 
 Original Self-Sequencer code uses the [MIT licence](LICENSE), copyright © 2024 SesamePaste233. **The bundled DeepSolo/AdelaiDet detector is restricted to non-commercial use.** Some of its components have Apache-2.0 or MIT licences. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) explains which terms apply to which files, with the full texts in `licenses/`. Downloaded model weights keep the terms supplied by their owners.
 
-The pipeline uses [DeepSolo](https://github.com/ViTAE-Transformer/DeepSolo) for word spotting ([paper](https://arxiv.org/abs/2211.10772)) and optionally [DeepFont](https://arxiv.org/abs/1507.03196) for font style representation. It also includes code derived from Deformable DETR, Swin Transformer, ViTAE, timm and the Graphics Gems curve-fitting algorithm; see the third-party notices.
+Credits:
+
+- **DeepSolo for word spotting**: [paper](https://arxiv.org/abs/2211.10772), [repository](https://github.com/ViTAE-Transformer/DeepSolo).
+- **DeepFont for style recognition** (optional): [paper](https://arxiv.org/abs/1507.03196).
+
+The third-party notices also cover code from Deformable DETR, Swin Transformer, ViTAE, timm and the Graphics Gems curve-fitting algorithm.
 
 ## Release validation
 

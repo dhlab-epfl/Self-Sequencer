@@ -90,7 +90,9 @@ Zenodo supports [custom licences and uploads with several licences](https://help
 
 ### Ready-to-use release text
 
-Self-Sequencer reads place names in historical maps and puts their words in reading order. After DeepSolo detects and transcribes the words, the pipeline merges duplicate detections and uses an attentive pointer network to group and order them.
+Self-Sequencer is an automated toponym extraction pipeline for historical maps. Sequencing multi-word texts involves both linking segments together and ordering them.
+
+We use the DeepSolo model for word detection and recognition on overlapping cropped map regions and resolve redundant predictions in overlapping areas using directional cues. The Self-Sequencer consists of a Transformer encoder-decoder and an Attentive Pointer network. To recover the word ordering within each set, we use a consensus ranking strategy.
 
 Release 1.0.0 includes the inference code and active grouper checkpoint. The notebook shows the pipeline's individual steps, and the README explains installation and use. The algorithms and checkpoint are unchanged from the preceding research version. Citation files give all six authors' ORCIDs and link to the article and datasets; the model manifest records checkpoint hashes.
 

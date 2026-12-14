@@ -3,7 +3,7 @@
 ## 1.0.0 — proposed Zenodo release
 
 - Add citation files with all six authors and their ORCIDs, EPFL contact details, and links to the article and datasets.
-- Rewrite the README to explain installation and use, the archive contents, and which licences apply.
+- Update the README with installation instructions, archive contents and licence terms.
 - Correct the repository URL, example class name and documented defaults; add the missing NetworkX dependency.
 - Include the third-party licence texts, including DeepSolo/AdelaiDet's non-commercial terms.
 - Record checkpoint sizes and SHA-256 checksums in the model manifest.
