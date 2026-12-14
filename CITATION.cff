@@ -39,19 +39,42 @@ url: https://github.com/dhlab-epfl/Self-Sequencer
 abstract: |-
   Self-Sequencer is an automated toponym extraction pipeline for historical maps. Sequencing multi-word texts involves both linking segments together and ordering them.
 
+  Method
+
   We use the DeepSolo model for word detection and recognition on overlapping cropped map regions and resolve redundant predictions in overlapping areas using directional cues. The Self-Sequencer consists of a Transformer encoder-decoder and an Attentive Pointer network. To recover the word ordering within each set, we use a consensus ranking strategy. Optional font style embeddings are disabled by default.
 
   Results contain each place name's text and image coordinates, along with the detector scores for its words. The pipeline also saves the directed grouping graph.
 
-  The archive includes the Python inference code and C++/CUDA detector sources, the active grouper checkpoint, and a notebook showing the pipeline's individual steps. The README explains installation and use; a model manifest gives the checkpoint's size and SHA-256 checksum. Download the large DeepSolo weights and YAML configuration separately using the link in the README. Training scripts, training data and the article's evaluation outputs are not included.
+  Archive contents
 
-  The full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1. Installation and full map inference have not been retested for this release.
+  - Python inference code and C++/CUDA detector sources.
+  - The active grouper checkpoint.
+  - A notebook showing the pipeline's individual steps.
 
-  Developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, the software accompanies Recognizing and sequencing multi-word texts in maps using an attentive pointer (doi:10.1007/s10032-026-00628-z). The Paris and Jerusalem Maps Text Dataset (https://doi.org/10.5281/zenodo.14982663) and the London 1890s Ordnance Survey Text Layer are deposited separately. This research was funded by the Digital Humanities Institute at EPFL.
+  The README explains installation and use. An accompanying file lists the model files and their download links. Training scripts, training data and the article's evaluation outputs are not included.
 
-  Original Self-Sequencer code uses the MIT licence. The bundled DeepSolo/AdelaiDet detector is restricted to non-commercial use; some components have Apache-2.0 or MIT licences. THIRD_PARTY_NOTICES.md explains which terms apply to which files, with full licence texts in licenses/. Downloaded model weights keep their owners' terms.
+  Requirements
 
-  Contact: Rémi Petitpierre, remi.petitpierre@epfl.ch; ORCID 0000-0001-9138-6727.
+  The full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1 . The large DeepSolo weights and YAML configuration are a separate download (https://drive.google.com/file/d/153le_wEwPnzm8G566AWmDaC5aSmjabQR/view?usp=sharing) . Installation and full map inference have not been retested for this release.
+
+  Related research and data
+
+  Developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, the software accompanies Recognizing and sequencing multi-word texts in maps using an attentive pointer (https://doi.org/10.1007/s10032-026-00628-z) .
+
+  The datasets are deposited separately on Zenodo:
+
+  - Paris and Jerusalem Maps Text Dataset (https://doi.org/10.5281/zenodo.14982663)
+  - London 1890s Ordnance Survey Text Layer (https://doi.org/10.5281/zenodo.14982947)
+
+  This research was funded by the Digital Humanities Institute at EPFL.
+
+  Licensing
+
+  Original Self-Sequencer code uses the MIT licence. The bundled DeepSolo/AdelaiDet detector is restricted to non-commercial use ; some components have Apache-2.0 or MIT licences. THIRD_PARTY_NOTICES.md explains which terms apply to which files, with full licence texts in licenses/. Downloaded model weights keep their owners' terms.
+
+  Contact
+
+  Rémi Petitpierre: remi.petitpierre@epfl.ch ORCID: 0000-0001-9138-6727
 keywords:
 - historical maps
 - toponym extraction
