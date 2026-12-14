@@ -1,0 +1,103 @@
+cff-version: 1.2.0
+message: Please cite this software and the article that describes the method.
+type: software
+title: 'Self-Sequencer: recognizing and sequencing place names in historical maps'
+version: 1.0.0
+authors:
+- family-names: Zou
+  given-names: Mengjie
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0009-0006-4796-4968
+- family-names: Dai
+  given-names: Tianhao
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0009-0000-5639-3737
+- family-names: Petitpierre
+  given-names: Rémi
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0001-9138-6727
+- family-names: Vaienti
+  given-names: Beatrice
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0002-2379-2974
+- family-names: Kaplan
+  given-names: Frédéric
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0002-6991-5730
+- family-names: di Lenardo
+  given-names: Isabella
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0002-1747-9164
+contact:
+- family-names: Petitpierre
+  given-names: Rémi
+  email: remi.petitpierre@epfl.ch
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0001-9138-6727
+repository-code: https://github.com/dhlab-epfl/Self-Sequencer
+url: https://github.com/dhlab-epfl/Self-Sequencer
+abstract: |-
+  Self-Sequencer is an automated toponym extraction pipeline for historical maps. Sequencing multi-word texts involves both linking segments together and ordering them.
+
+  Method
+
+  We use the DeepSolo model for word detection and recognition on overlapping cropped map regions and resolve redundant predictions in overlapping areas using directional cues. The Self-Sequencer consists of a Transformer encoder-decoder and an Attentive Pointer network. To recover the word ordering within each set, we use a consensus ranking strategy. Optional font style embeddings are disabled by default.
+
+  Results contain each place name's text and image coordinates, along with the detector scores for its words. The pipeline also saves the directed grouping graph.
+
+  Archive contents
+
+  - Python inference code and C++/CUDA detector sources.
+  - The active grouper checkpoint.
+  - A notebook showing the pipeline's individual steps.
+
+  The README explains installation and use. An accompanying file lists the model files and their download links. Training scripts, training data and the article's evaluation outputs are not included.
+
+  Requirements
+
+  The full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1 . The large DeepSolo weights and YAML configuration are a separate download (https://drive.google.com/file/d/153le_wEwPnzm8G566AWmDaC5aSmjabQR/view?usp=sharing) . Installation and full map inference have not been retested for this release.
+
+  Related research and data
+
+  Developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, the software accompanies Recognizing and sequencing multi-word texts in maps using an attentive pointer (https://doi.org/10.1007/s10032-026-00628-z) .
+
+  The datasets are deposited separately on Zenodo:
+
+  - Paris and Jerusalem Maps Text Dataset (https://doi.org/10.5281/zenodo.14982663)
+  - London 1890s Ordnance Survey Text Layer (https://doi.org/10.5281/zenodo.14982947)
+
+  This research was funded by the Digital Humanities Institute at EPFL.
+
+  Licensing
+
+  Original Self-Sequencer code uses the MIT licence. The bundled DeepSolo/AdelaiDet detector is restricted to non-commercial use ; some components have Apache-2.0 or MIT licences. THIRD_PARTY_NOTICES.md explains which terms apply to which files, with full licence texts in licenses/. Downloaded model weights keep their owners' terms.
+
+  Contact
+
+  Rémi Petitpierre: remi.petitpierre@epfl.ch ORCID: 0000-0001-9138-6727
+keywords:
+- historical maps
+- toponym extraction
+- text recognition
+- word sequencing
+- attentive pointer network
+- digital humanities
+license-url: https://github.com/dhlab-epfl/Self-Sequencer/blob/main/THIRD_PARTY_NOTICES.md
+references:
+- type: article
+  title: Recognizing and sequencing multi-word texts in maps using an attentive pointer
+  authors:
+  - family-names: Zou
+    given-names: Mengjie
+  - family-names: Dai
+    given-names: Tianhao
+  - family-names: Petitpierre
+    given-names: Rémi
+  - family-names: Vaienti
+    given-names: Beatrice
+  - family-names: Kaplan
+    given-names: Frédéric
+  - family-names: di Lenardo
+    given-names: Isabella
+  doi: 10.1007/s10032-026-00628-z
+  journal: International Journal on Document Analysis and Recognition

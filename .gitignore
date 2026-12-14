@@ -25,3 +25,6 @@ WordSpotter/build
 rumsey/
 RumseyEval/
 filter.py
+
+# Local validation and inference logs
+logs/

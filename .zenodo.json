@@ -1,0 +1,84 @@
+{
+  "title": "Self-Sequencer: recognizing and sequencing place names in historical maps",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p><strong>Self-Sequencer</strong> is an automated toponym extraction pipeline for historical maps. Sequencing multi-word texts involves both linking segments together and ordering them.</p>\n<h3>Method</h3>\n<p>We use the DeepSolo model for word detection and recognition on overlapping cropped map regions and resolve redundant predictions in overlapping areas using directional cues. The Self-Sequencer consists of a Transformer encoder-decoder and an Attentive Pointer network. To recover the word ordering within each set, we use a consensus ranking strategy. Optional font style embeddings are disabled by default.</p>\n<p>Results contain each place name's text and image coordinates, along with the detector scores for its words. The pipeline also saves the directed grouping graph.</p>\n<h3>Archive contents</h3>\n<ul>\n<li>Python inference code and C++/CUDA detector sources.</li>\n<li>The active grouper checkpoint.</li>\n<li>A notebook showing the pipeline's individual steps.</li>\n</ul>\n<p>The README explains installation and use. An accompanying file lists the model files and their download links. Training scripts, training data and the article's evaluation outputs are not included.</p>\n<h3>Requirements</h3>\n<p>The full pipeline uses <strong>Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1</strong>. The large DeepSolo weights and YAML configuration are a separate <a href=\"https://drive.google.com/file/d/153le_wEwPnzm8G566AWmDaC5aSmjabQR/view?usp=sharing\">download</a>. Installation and full map inference have not been retested for this release.</p>\n<h3>Related research and data</h3>\n<p>Developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, the software accompanies <a href=\"https://doi.org/10.1007/s10032-026-00628-z\">Recognizing and sequencing multi-word texts in maps using an attentive pointer</a>.</p>\n<p>The datasets are deposited separately on Zenodo:</p>\n<ul>\n<li><a href=\"https://doi.org/10.5281/zenodo.14982663\">Paris and Jerusalem Maps Text Dataset</a></li>\n<li><a href=\"https://doi.org/10.5281/zenodo.14982947\">London 1890s Ordnance Survey Text Layer</a></li>\n</ul>\n<p>This research was funded by the Digital Humanities Institute at EPFL.</p>\n<h3>Licensing</h3>\n<p>Original Self-Sequencer code uses the MIT licence. The bundled DeepSolo/AdelaiDet detector is <strong>restricted to non-commercial use</strong>; some components have Apache-2.0 or MIT licences. THIRD_PARTY_NOTICES.md explains which terms apply to which files, with full licence texts in licenses/. Downloaded model weights keep their owners' terms.</p>\n<h3>Contact</h3>\n<p>Rémi Petitpierre: <a href=\"mailto:remi.petitpierre@epfl.ch\">remi.petitpierre@epfl.ch</a><br>ORCID: <a href=\"https://orcid.org/0000-0001-9138-6727\">0000-0001-9138-6727</a></p>",
+  "creators": [
+    {
+      "name": "Zou, Mengjie",
+      "affiliation": "Digital Humanities Laboratory, EPFL, Lausanne, Switzerland",
+      "orcid": "0009-0006-4796-4968"
+    },
+    {
+      "name": "Dai, Tianhao",
+      "affiliation": "Digital Humanities Laboratory, EPFL, Lausanne, Switzerland",
+      "orcid": "0009-0000-5639-3737"
+    },
+    {
+      "name": "Petitpierre, Rémi",
+      "affiliation": "Digital Humanities Laboratory, EPFL, Lausanne, Switzerland",
+      "orcid": "0000-0001-9138-6727"
+    },
+    {
+      "name": "Vaienti, Beatrice",
+      "affiliation": "Digital Humanities Laboratory, EPFL, Lausanne, Switzerland",
+      "orcid": "0000-0002-2379-2974"
+    },
+    {
+      "name": "Kaplan, Frédéric",
+      "affiliation": "Digital Humanities Laboratory, EPFL, Lausanne, Switzerland",
+      "orcid": "0000-0002-6991-5730"
+    },
+    {
+      "name": "di Lenardo, Isabella",
+      "affiliation": "Digital Humanities Laboratory, EPFL, Lausanne, Switzerland",
+      "orcid": "0000-0002-1747-9164"
+    }
+  ],
+  "access_right": "open",
+  "license": "other-nc",
+  "language": "eng",
+  "keywords": [
+    "historical maps",
+    "toponym extraction",
+    "text recognition",
+    "word sequencing",
+    "attentive pointer network",
+    "digital humanities"
+  ],
+  "communities": [
+    {
+      "identifier": "epfl"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s10032-026-00628-z",
+      "scheme": "doi",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.14982663",
+      "scheme": "doi",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.14982947",
+      "scheme": "doi",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/ViTAE-Transformer/DeepSolo",
+      "scheme": "url",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "DeepSolo: Let Transformer Decoder with Explicit Points Solo for Text Spotting. https://arxiv.org/abs/2211.10772",
+    "DeepFont: Identify Your Font from An Image. https://arxiv.org/abs/1507.03196"
+  ]
+}

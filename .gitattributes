@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Build from source on the target platform; omit the legacy Windows binary.
+WordSpotter/adet/_C.cp38-win_amd64.pyd export-ignore
+# Superseded checkpoint; the active v1 checkpoint remains in the archive.
+Grouper/grouper_model_epoch3.pth export-ignore
+.github/ export-ignore

@@ -1,0 +1,44 @@
+{
+  "description": "The archive includes the grouper checkpoint. Download the detector configuration and weights separately.",
+  "source_commit": "01696115a59d5e7c41b06c7174934eadf457e03f",
+  "bundled_files": [
+    {
+      "path": "Grouper/grouper_model_epoch3.pth",
+      "bytes": 1160733,
+      "sha256": "7d33599943f73a3b98634b007bd517be85a218690576a5b40f501efa3482a3ad",
+      "included_in_source_archive": false,
+      "role": "Superseded grouper checkpoint; retained in Git history"
+    },
+    {
+      "path": "Grouper/grouper_model_v1_epoch2.pth",
+      "bytes": 1161004,
+      "sha256": "8eb0e304bd832e9604d55778cb3785f7e4f79e758211af05486c939e1f744350",
+      "included_in_source_archive": true,
+      "role": "Active grouper checkpoint"
+    }
+  ],
+  "external_package": {
+    "url": "https://drive.google.com/file/d/153le_wEwPnzm8G566AWmDaC5aSmjabQR/view?usp=sharing",
+    "approximate_size_as_reported": "1.23 GB",
+    "included_in_source_archive": false,
+    "checksum_verified": false,
+    "files": [
+      {
+        "path": "Models/config_96voc.yaml",
+        "role": "DeepSolo configuration",
+        "required": true
+      },
+      {
+        "path": "Models/finetune_v2/model.pth",
+        "role": "DeepSolo detector weights",
+        "required": true
+      },
+      {
+        "path": "Models/DeepFontEncoder_full.pth",
+        "role": "Optional font encoder weights",
+        "required": false
+      }
+    ],
+    "rights": "Use the external files under the terms supplied by their owners."
+  }
+}
