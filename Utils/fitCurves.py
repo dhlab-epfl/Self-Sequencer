@@ -1,3 +1,5 @@
+# Adapted from https://github.com/volkerp/fitCurves
+# Copyright (c) 2014 Volker Poplawski; MIT licence, see licenses/fitCurves.txt.
 """ Python implementation of
     Algorithm for Automatically Fitting Digitized Curves
     by Philip J. Schneider

@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: If you use this software, please cite this software record and the associated article.
+type: software
+title: 'Self-Sequencer: recognizing and sequencing place names in historical maps'
+version: 1.0.0
+authors:
+- family-names: Zou
+  given-names: Mengjie
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0009-0006-4796-4968
+- family-names: Dai
+  given-names: Tianhao
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0009-0000-5639-3737
+- family-names: Petitpierre
+  given-names: Rémi
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0001-9138-6727
+- family-names: Vaienti
+  given-names: Beatrice
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0002-2379-2974
+- family-names: Kaplan
+  given-names: Frédéric
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0002-6991-5730
+- family-names: di Lenardo
+  given-names: Isabella
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0002-1747-9164
+contact:
+- family-names: Petitpierre
+  given-names: Rémi
+  email: remi.petitpierre@epfl.ch
+  affiliation: Digital Humanities Laboratory, EPFL, Lausanne, Switzerland
+  orcid: https://orcid.org/0000-0001-9138-6727
+repository-code: https://github.com/dhlab-epfl/Self-Sequencer
+url: https://github.com/dhlab-epfl/Self-Sequencer
+abstract: |-
+  Self-Sequencer extracts place names from historical map images and assembles their words in reading order. The inference pipeline uses DeepSolo to detect and recognize words, merges duplicate detections across overlapping image patches, and applies an attentive pointer network to group and sequence neighbouring words. Font style embeddings are optional and disabled by default. Outputs include transcribed place names, image-pixel geometry, word-level detector scores and a directed grouping graph.
+
+  The source archive contains the Python inference code, C++/CUDA detector extension sources, the active Self-Sequencer grouper checkpoint, an exploratory notebook, installation and usage instructions, and a model manifest with SHA-256 checksums. The large pretrained DeepSolo detector weights and YAML configuration are distributed separately through the link documented in the README. Training scripts, training data and article evaluation outputs are not included. The original full pipeline uses Python 3.8, PyTorch 1.9.0, Detectron2 and CUDA 11.1; full map inference has not been revalidated during archive preparation.
+
+  The software was developed at the Digital Humanities Laboratory, EPFL, Lausanne, Switzerland, and accompanies the article Recognizing and sequencing multi-word texts in maps using an attentive pointer (doi:10.1007/s10032-026-00628-z). The Paris and Jerusalem Maps Text Dataset and the London 1890s Ordnance Survey Text Layer are related, separately deposited datasets. Contact: Rémi Petitpierre, remi.petitpierre@epfl.ch, ORCID 0000-0001-9138-6727. Research support: Digital Humanities Institute, EPFL.
+
+  Licensing is mixed: original Self-Sequencer code is MIT-licensed; the bundled DeepSolo/AdelaiDet component is restricted to non-commercial use; identified subcomponents retain Apache-2.0 or MIT terms. THIRD_PARTY_NOTICES.md specifies the scope, and licenses/ contains the full notices. External model weights are not relicensed by this deposit.
+keywords:
+- historical maps
+- toponym extraction
+- text recognition
+- word sequencing
+- attentive pointer network
+- digital humanities
+license-url: https://github.com/dhlab-epfl/Self-Sequencer/blob/main/THIRD_PARTY_NOTICES.md
+references:
+- type: article
+  title: Recognizing and sequencing multi-word texts in maps using an attentive pointer
+  authors:
+  - family-names: Zou
+    given-names: Mengjie
+  - family-names: Dai
+    given-names: Tianhao
+  - family-names: Petitpierre
+    given-names: Rémi
+  - family-names: Vaienti
+    given-names: Beatrice
+  - family-names: Kaplan
+    given-names: Frédéric
+  - family-names: di Lenardo
+    given-names: Isabella
+  doi: 10.1007/s10032-026-00628-z
+  journal: International Journal on Document Analysis and Recognition
